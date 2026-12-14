@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useTransition } from "react";
 import { moderateComment } from "@/lib/actions/admin";
 import type { ActionState } from "@/lib/actions/_result";
 
@@ -15,7 +15,17 @@ export type CommentItem = {
 };
 
 export function CommentRow({ comment }: { comment: CommentItem }) {
-  const [state, action, pending] = useActionState<ActionState, FormData>(moderateComment, null);
+  const [state, action] = useActionState<ActionState, FormData>(moderateComment, null);
+  const [pending, startTransition] = useTransition();
+
+  function decide(decision: "APPROVED" | "REJECTED") {
+    const fd = new FormData();
+    fd.set("id", comment.id);
+    fd.set("decision", decision);
+    startTransition(() => {
+      action(fd);
+    });
+  }
 
   return (
     <div className="border-b border-(--border-strong) px-5 py-4 last:border-0">
@@ -27,17 +37,24 @@ export function CommentRow({ comment }: { comment: CommentItem }) {
           <span className="mt-1.5 block text-xs text-(--sub-text)">{comment.createdAt}</span>
         </div>
 
-        <form action={action} className="flex gap-2">
-          <input type="hidden" name="id" value={comment.id} />
-          <button name="decision" value="APPROVED" disabled={pending}
-            className="rounded bg-(--primary) px-3 py-1.5 text-xs font-bold text-white disabled:opacity-60">
+        <div className="flex gap-2">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => decide("APPROVED")}
+            className="rounded bg-(--primary) px-3 py-1.5 text-xs font-bold text-white disabled:opacity-60"
+          >
             Approve
           </button>
-          <button name="decision" value="REJECTED" disabled={pending}
-            className="rounded border border-(--border-strong) px-3 py-1.5 text-xs font-bold disabled:opacity-60">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => decide("REJECTED")}
+            className="rounded border border-(--border-strong) px-3 py-1.5 text-xs font-bold disabled:opacity-60"
+          >
             Reject
           </button>
-        </form>
+        </div>
       </div>
       {state ? (
         <p className={`mt-2 text-xs ${state.ok ? "text-emerald-400" : "text-(--primary)"}`}>
