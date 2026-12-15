@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { plainSummary } from "@/lib/blocks";
 
-export const revalidate = 900;
+export const revalidate = 3600;
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.afrolitplaylist.com";
 

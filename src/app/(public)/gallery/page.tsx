@@ -3,7 +3,7 @@ import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { Pagination } from "@/components/ui/Pagination";
 
-export const revalidate = 600;
+export const revalidate = 1800;
 export const metadata = { title: "Gallery" };
 
 const PER_PAGE = 48;

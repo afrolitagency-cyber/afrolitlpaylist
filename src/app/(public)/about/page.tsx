@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getIdentity } from "@/lib/settings";
 import { prisma } from "@/lib/prisma";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata = {
   title: "About",
   description: "What AfroLitPlaylist covers and how to reach us.",

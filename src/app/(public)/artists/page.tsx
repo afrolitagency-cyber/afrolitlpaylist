@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { Pagination } from "@/components/ui/Pagination";
 import { GENRES, canonicalGenre, parseGenres } from "@/lib/genres";
 
-export const revalidate = 600;
+export const revalidate = 1800;
 export const metadata = { title: "Artists" };
 
 const PER_PAGE = 24;

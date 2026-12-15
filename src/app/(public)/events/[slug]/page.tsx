@@ -11,7 +11,7 @@ import { EventRows } from "@/components/public/events/EventRows";
 import { RegisterForm } from "@/components/public/RegisterForm";
 import { eventHasCheckout } from "@/lib/checkout";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

@@ -9,7 +9,7 @@ import { WidgetSidebar } from "@/components/widgets/Sidebar";
 import { WidgetSkeleton } from "@/components/ui/Skeleton";
 import { CompactPagination } from "@/components/ui/Pagination";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 export const metadata = { title: "Blog" };
 
 const PER_PAGE = 12;

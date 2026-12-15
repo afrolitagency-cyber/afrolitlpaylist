@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 export const metadata = { title: "Episodes" };
 
 function hhmm(sec: number | null) {

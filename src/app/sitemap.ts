@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.afrolitplaylist.com";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 /**
  * Generated from live content. Search and the newsletter confirm/unsubscribe

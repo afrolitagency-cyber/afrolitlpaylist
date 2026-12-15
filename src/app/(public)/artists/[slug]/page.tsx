@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { normalizeEmbedUrl } from "@/lib/embedUrl";
 import { cloudinaryImageUrl, httpsUrl } from "@/lib/public-url";
 
-export const revalidate = 600;
+export const revalidate = 1800;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

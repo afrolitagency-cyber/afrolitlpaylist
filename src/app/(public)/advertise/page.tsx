@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/public/ContactForm";
 import { getIdentity } from "@/lib/settings";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Advertise",
   description: "Direct-sold placements on AfroLitPlaylist — monthly or campaign runs, with a clear Advertisement label.",

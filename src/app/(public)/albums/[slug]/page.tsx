@@ -7,7 +7,7 @@ import { normalizeEmbedUrl } from "@/lib/embedUrl";
 import { AlbumCover, Movement } from "@/components/public/albums/AlbumCover";
 import { ListenPicker } from "@/components/public/albums/ListenPicker";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 async function load(slug: string) {
   return prisma.album.findUnique({

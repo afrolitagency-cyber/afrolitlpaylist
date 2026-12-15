@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Afrolit Playlist collects, uses, and shares personal information.",

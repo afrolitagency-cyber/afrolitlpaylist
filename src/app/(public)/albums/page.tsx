@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getChart } from "@/lib/albums";
 import { AlbumCover, Movement } from "@/components/public/albums/AlbumCover";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 export const metadata = {
   title: "Trending Albums",
   description: "This week's trending Afro albums, ranked by the AfroLitPlaylist editors.",

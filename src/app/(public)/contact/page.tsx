@@ -1,6 +1,7 @@
 import { ContactForm } from "@/components/public/ContactForm";
 import { getIdentity } from "@/lib/settings";
 
+export const revalidate = 86400;
 export const metadata = { title: "Contact Us" };
 
 export default async function ContactPage() {

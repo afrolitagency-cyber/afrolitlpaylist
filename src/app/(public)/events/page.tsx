@@ -5,7 +5,7 @@ import { EventsSlider } from "@/components/public/events/EventsSlider";
 import { EventRows } from "@/components/public/events/EventRows";
 import { Pagination } from "@/components/ui/Pagination";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 export const metadata = { title: "Events" };
 
 const PER_PAGE = 20;
