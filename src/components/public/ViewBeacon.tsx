@@ -7,8 +7,16 @@ import { getSessionId } from "@/lib/session-id";
  * Statically generated pages serve cached HTML and run no server code on view,
  * so viewCount cannot be incremented during render. The count is written from
  * the client instead, fire-and-forget, decoupled from the page's caching.
+ *
+ * Paused until Jan 2027 (free-tier coast) unless NEXT_PUBLIC_ENABLE_PAGE_VIEWS=true.
  */
 const SEEN_KEY = "al_seen_views";
+
+function viewsEnabledInBrowser(): boolean {
+  if (process.env.NEXT_PUBLIC_DISABLE_PAGE_VIEWS === "true") return false;
+  if (process.env.NEXT_PUBLIC_ENABLE_PAGE_VIEWS === "true") return true;
+  return Date.now() >= Date.parse("2027-01-01T00:00:00.000Z");
+}
 
 function alreadyCounted(path: string): boolean {
   try {
@@ -34,6 +42,7 @@ function remember(path: string) {
 
 export function ViewBeacon({ postId, path }: { postId?: string; path: string }) {
   useEffect(() => {
+    if (!viewsEnabledInBrowser()) return;
     if (alreadyCounted(path)) return;
     remember(path);
 

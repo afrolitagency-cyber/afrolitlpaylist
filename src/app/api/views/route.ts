@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { looksLikeBot, deviceFromUA } from "@/lib/bot-detect";
 import { rateLimit, LIMITS } from "@/lib/rate-limit";
+import { pageViewsEnabled } from "@/lib/page-views";
 
 export const runtime = "nodejs";
 
@@ -11,6 +12,9 @@ const ok = () => NextResponse.json({ ok: true });
  *  it can only ever increment a counter. */
 export async function POST(req: Request) {
   try {
+    // Free-tier coast: skip DB entirely while page views are paused.
+    if (!pageViewsEnabled()) return ok();
+
     const body = (await req.json()) as Record<string, unknown>;
     const path = body.path;
     if (typeof path !== "string" || path.length > 300) {
